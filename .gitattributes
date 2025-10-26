@@ -1,0 +1,18 @@
+# Git LFS - Large File Storage Configuration
+# This file tells Git to use LFS for large model files
+# Track all pickle files (trained models, scalers, encoders)
+models/*.pkl filter=lfs diff=lfs merge=lfs -text
+preprocessed_data/*.pkl filter=lfs diff=lfs merge=lfs -text
+# Track model files
+*.pkl filter=lfs diff=lfs merge=lfs -text
+*.joblib filter=lfs diff=lfs merge=lfs -text
+# Track deep learning models (if you add them later)
+*.h5 filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
+# Keep CSV files in regular Git (they're not too large after filtering)
+# If you have large CSVs, uncomment:
+# datasets/*.csv filter=lfs diff=lfs merge=lfs -text
+# preprocessed_data/*.csv filter=lfs diff=lfs merge=lfs -text
+models/** filter=lfs diff=lfs merge=lfs -text
